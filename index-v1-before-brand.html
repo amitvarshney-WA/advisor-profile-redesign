@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Collopy, CFP®, CIMA® · Profile redesign</title>
+<style>
+  :root{
+    --yellow:#FAD700; --yellow-tint:#FFF8D1; --yellow-deep:#E6C500;
+    --blue:#2B51D4; --blue-dark:#1B41CA; --blue-tint:#EFF5FF; --blue-line:#D5E2FB;
+    --ink:#1D2939; --body:#344054; --muted:#667085; --line:#E4E7EC; --bg:#F8FAFC;
+    --navy:#101C44; --green:#12805C; --green-tint:#E7F6EF;
+    --r:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:aktiv-grotesk,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--body);font-size:16px;line-height:1.55;background:#fff;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue-dark)}
+  h1,h2,h3,p{margin:0}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  .top{border-bottom:1px solid var(--line);background:#fff}
+  .top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+  .top img{height:30px;width:auto}
+  .top nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+  .top nav a{color:var(--ink);text-decoration:none}
+  .btn-outline{border:1.5px solid var(--blue);color:var(--blue);padding:8px 14px;border-radius:6px;text-decoration:none;font-size:15px;white-space:nowrap}
+  .crumbs{font-size:13px;color:var(--muted);padding:14px 0}
+  .crumbs a{color:var(--blue-dark);text-decoration:none}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;padding:14px 22px;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--yellow);color:var(--ink)}
+  .btn-primary:hover{background:var(--yellow-deep)}
+  .btn-ghost{background:#fff;color:var(--blue-dark);border:1.5px solid var(--blue-line)}
+  .btn-block{width:100%}
+
+  /* match banner */
+  .match{background:var(--blue-tint);border:1px solid var(--blue-line);border-radius:var(--r);padding:12px 16px;font-size:15px;color:var(--ink);display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
+
+  /* hero */
+  .hero{background:linear-gradient(180deg,var(--yellow-tint),#fff 85%);border-bottom:1px solid var(--line);padding-bottom:36px}
+  .hero-grid{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start}
+  .photo{width:200px;height:230px;border-radius:14px;object-fit:cover;background:#dfe5ee;display:block;box-shadow:0 8px 24px rgba(16,28,68,.14)}
+  .vetted{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--green);background:var(--green-tint);padding:4px 10px;border-radius:99px}
+  .hero h1{font-size:34px;line-height:1.15;color:var(--ink);margin-top:12px;font-weight:700}
+  .hero h1 small{font-size:18px;font-weight:500;color:var(--muted);margin-left:6px}
+  .firm{margin-top:4px;color:var(--muted);font-size:16px}
+  .lede{font-size:23px;line-height:1.35;color:var(--ink);margin-top:18px;max-width:640px;font-weight:500}
+  .human{margin-top:10px;max-width:620px}
+  .hero-grid>.photo{grid-row:1/3}
+  .hero-text-rest{grid-column:2}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+  .reassure{margin-top:10px;font-size:14px;color:var(--muted)}
+  .reassure b{color:var(--ink);font-weight:600}
+
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-top:30px;overflow:hidden;box-shadow:0 2px 8px rgba(16,28,68,.05)}
+  .fact{padding:16px 18px;border-right:1px solid var(--line)}
+  .fact:last-child{border-right:0}
+  .fact dt{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .fact dd{margin:4px 0 0;font-size:19px;font-weight:700;color:var(--ink);line-height:1.25}
+  .fact span{display:block;font-size:13.5px;color:var(--muted);font-weight:400;margin-top:3px;line-height:1.35}
+
+  /* layout */
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;padding-top:40px;padding-bottom:56px}
+  section{padding:30px 0;border-bottom:1px solid var(--line)}
+  section:first-child{padding-top:0}
+  section:last-child{border-bottom:0}
+  h2{font-size:24px;color:var(--ink);line-height:1.25;margin-bottom:14px;font-weight:700}
+  h3{font-size:17px;color:var(--ink);font-weight:700}
+  p+p{margin-top:12px}
+
+  .quote{border-left:4px solid var(--yellow);padding:4px 0 4px 20px;font-size:20px;line-height:1.45;color:var(--ink)}
+  .quote cite{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:8px}
+  .video{display:flex;gap:16px;align-items:center;margin-top:20px;border:1px solid var(--line);border-radius:var(--r);padding:14px;text-decoration:none;color:inherit}
+  .video:hover{border-color:var(--blue-line);background:var(--bg)}
+  .play{flex:0 0 64px;height:64px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+  .play:after{content:"";border-left:18px solid var(--yellow);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+
+  .fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .fit-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .fit-card p{margin-top:6px;font-size:15.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--blue-tint);color:var(--ink);border:1px solid var(--blue-line)}
+
+  .trust{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .trust li{list-style:none;display:flex;gap:12px;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  ul.trust{padding:0;margin:0}
+  .tick{flex:0 0 26px;height:26px;border-radius:50%;background:var(--green-tint);color:var(--green);display:grid;place-items:center;font-weight:700;font-size:15px}
+  .trust p{font-size:15px;margin-top:3px}
+  .verify{margin-top:16px;font-size:15px}
+
+  .cost{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .cost div{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .cost dt{font-size:13px;color:var(--muted)}
+  .cost dd{margin:4px 0 0;font-size:18px;font-weight:700;color:var(--ink)}
+  .cost span{display:block;font-size:14px;font-weight:400;color:var(--body);margin-top:4px}
+
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;margin:0}
+  .steps li{list-style:none;counter-increment:s;border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative}
+  .steps li:before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--blue);color:#fff;font-weight:700;margin-bottom:10px}
+  .steps p{font-size:15px;margin-top:4px}
+
+  .svc{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;align-items:start}
+  .svc dt{font-weight:600;color:var(--ink);padding-top:5px}
+  .svc dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:14px;padding:5px 11px;border-radius:6px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .member{border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left}
+  .member img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#dfe5ee;display:block;margin-bottom:10px}
+  .member b{color:var(--ink);display:block}
+  .member span{font-size:14px;color:var(--muted);display:block}
+  .member p{font-size:14.5px;margin-top:8px}
+
+  details{border:1px solid var(--line);border-radius:var(--r);padding:0 18px}
+  details+details{margin-top:10px}
+  summary{cursor:pointer;font-weight:600;color:var(--ink);padding:16px 0;list-style:none;display:flex;justify-content:space-between}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:20px;color:var(--blue);line-height:1}
+  details[open] summary:after{content:"–"}
+  .kv{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;padding:0 0 18px;margin:0;font-size:15px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0;color:var(--ink)}
+
+  /* sidebar */
+  aside{position:relative}
+  .sticky{position:sticky;top:20px;display:grid;gap:16px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+  .book{box-shadow:0 10px 30px rgba(16,28,68,.10);border-color:var(--blue-line)}
+  .mini{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+  .mini img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;background:#dfe5ee}
+  .mini b{color:var(--ink);display:block;line-height:1.2}
+  .mini span{font-size:14px;color:var(--muted)}
+  .book ul{padding:0;margin:14px 0 0;font-size:14.5px}
+  .book li{list-style:none;padding-left:22px;position:relative;margin-top:6px}
+  .book li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+  .or{display:block;text-align:center;font-size:14px;color:var(--muted);margin:12px 0}
+  .contact{font-size:15px;display:grid;gap:12px;margin:0}
+  .contact dt{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .contact dd{margin:2px 0 0;color:var(--ink)}
+  .quiet{font-size:14.5px;background:var(--bg)}
+  .quiet b{color:var(--ink)}
+
+  /* lower */
+  .legal{background:var(--bg);border-top:1px solid var(--line);padding:32px 0;font-size:13.5px;color:var(--muted)}
+  .legal h3{font-size:14px;margin-bottom:4px}
+  .legal p+h3{margin-top:16px}
+  .nearby{padding:44px 0}
+  .nearby-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px}
+  .near{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .near a{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:14px;text-decoration:none;color:inherit}
+  .near img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#dfe5ee}
+  .near b{color:var(--ink);display:block;line-height:1.25}
+  .near span{font-size:14px;color:var(--muted)}
+  .near em{font-style:normal;margin-left:auto;color:var(--blue-dark);font-size:14px;white-space:nowrap}
+  footer{background:var(--navy);color:#C7CEE3;font-size:13.5px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .ini{display:grid !important;place-items:center;background:var(--blue-tint);color:var(--blue);font-weight:700;border:1px solid var(--blue-line)}
+  .photo.ini{font-size:44px}
+  .member .ini{width:56px;height:56px;border-radius:50%;margin-bottom:10px}
+  .mini .ini{width:52px;height:52px;border-radius:50%;flex:0 0 52px}
+  .near .ini{width:48px;height:48px;border-radius:50%;flex:0 0 48px}
+  @media (max-width:640px){.photo.ini{font-size:26px}}
+  .wordmark{font-size:24px;font-weight:800;color:var(--blue);letter-spacing:-.02em;text-decoration:none}
+  /* context switch (prototype control, not part of the design) */
+  body.ctx-site .only-match, body.ctx-match .only-site{display:none !important}
+  .ctx-switch{background:var(--ink);color:#fff;font-size:13px;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .ctx-switch button{font:inherit;font-size:13px;border:1px solid #556;background:transparent;color:#fff;border-radius:99px;padding:5px 14px;cursor:pointer}
+  body.ctx-site .ctx-switch [data-ctx=site], body.ctx-match .ctx-switch [data-ctx=match]{background:var(--yellow);color:var(--ink);border-color:var(--yellow);font-weight:700}
+  .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;font-size:14.5px}
+  .pager a{text-decoration:none}
+  .dots{display:flex;gap:6px;align-items:center;color:var(--muted)}
+  .dots i{width:8px;height:8px;border-radius:50%;background:var(--blue-line);display:block}
+  .dots i.on{background:var(--blue);width:22px;border-radius:99px}
+  .top .matches-link{margin-left:auto;font-size:15px;text-decoration:none}
+  .others{padding:0;margin:10px 0 0}
+  .others li{list-style:none;border-top:1px solid var(--line);padding:10px 0}
+  .others li:last-child{padding-bottom:0}
+  .others a{text-decoration:none;display:flex;justify-content:space-between;gap:8px}
+  .others b{display:block} .others span{color:var(--muted);font-size:13.5px}
+  .compare{padding:44px 0;background:var(--bg);border-top:1px solid var(--line)}
+  .cmp-wrap{overflow-x:auto;margin-top:6px}
+  .cmp{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--r);min-width:620px}
+  .cmp th,.cmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+  .cmp thead th{font-size:16px;color:var(--ink)}
+  .cmp thead th span{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+  .cmp tbody th{font-weight:400;color:var(--muted);width:150px}
+  .cmp td{color:var(--ink)}
+  .cmp .me{background:var(--yellow-tint)}
+  .cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+  /* mobile bar */
+  .bar{display:none}
+
+  /* design notes */
+  .ph{outline:2px dashed #D97706;outline-offset:4px;border-radius:6px;position:relative}
+  .ph:before{content:"NEEDS DATA: " attr(data-note);position:absolute;top:-13px;left:8px;background:#D97706;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:1px 7px;border-radius:4px;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;z-index:2;font-style:normal;line-height:1.5}
+  body.clean .ph{outline:0} body.clean .ph:before{display:none}
+  .notes-toggle{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer;opacity:.9}
+
+  @media (max-width:960px){
+    .cols{grid-template-columns:1fr;gap:0}
+    aside{margin-top:28px}
+    .sticky{position:static}
+    .book{display:none}
+    .facts{grid-template-columns:1fr 1fr}
+    .fact{border-right:0;border-bottom:1px solid var(--line)}
+    .fact:nth-child(odd){border-right:1px solid var(--line)}
+    .fact:first-child{grid-column:1/-1;border-right:0}
+    .fact:last-child,.fact:nth-last-child(2){border-bottom:0}
+    .top nav{display:none} .top .btn-outline{margin-left:auto}
+    .pager{flex-wrap:wrap}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .hero-grid{grid-template-columns:96px 1fr;gap:16px}
+    .photo{width:96px;height:112px;border-radius:10px}
+    .hero h1{font-size:24px;margin-top:8px} .hero h1 small{display:block;margin:2px 0 0;font-size:15px}
+    .hero-text-rest{grid-column:1/-1}
+    .hero-grid>.photo{grid-row:auto}
+    .lede{font-size:19px;margin-top:4px}
+    .cta-row .btn{width:100%}
+    .fit,.trust,.cost,.steps,.team,.near{grid-template-columns:1fr}
+    .svc,.kv{grid-template-columns:1fr;gap:4px} .svc dt{padding-top:10px} .kv dt{margin-top:8px}
+    h2{font-size:21px}
+    .quote{font-size:18px}
+    .bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;z-index:40;box-shadow:0 -6px 20px rgba(16,28,68,.08)}
+    .bar .btn{padding:13px 14px;font-size:15px}
+    .bar .btn-primary{flex:1}
+    body{padding-bottom:72px}
+    .notes-toggle{bottom:84px}
+    .nearby-head{flex-direction:column;gap:4px}
+  }
+</style>
+</head>
+<body class="ctx-site">
+
+<div class="ctx-switch">
+  <span>Prototype view:</span>
+  <button data-ctx="site">Website visitor</button>
+  <button data-ctx="match">Matched buyer</button>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="https://www.wiseradvisor.com/"><img src="https://www.wiseradvisor.com/images/wa-logo.png" alt="WiserAdvisor"></a>
+    <nav class="only-site">
+      <a href="#">Financial Advisor</a><a href="#">Retirement</a><a href="#">Investing</a><a href="#">Blog</a><a href="#">About</a>
+    </nav>
+    <a class="btn-outline only-site" href="#">Find an Advisor</a>
+    <a class="matches-link only-match" href="#compare">Your 3 matches</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="pager only-match ph" data-note="the visitor's actual matches" style="margin:10px 0 18px">
+      <a href="#compare">‹ All your matches</a>
+      <span class="dots"><i class="on"></i><i></i><i></i>&nbsp; Match 1 of 3</span>
+      <a href="#">Next: Mark Stancato ›</a>
+    </div>
+    <div class="crumbs only-site"><a href="#">Home</a> › <a href="#">Financial Advisor</a> › <a href="#">Georgia</a> › <a href="#">Atlanta</a> › Michael Collopy</div>
+
+    <div class="match only-match ph" data-note="match reason from the visitor's request">
+      <span>🎯</span>
+      <span><b>Why Mike was matched to you:</b> you told us you're planning retirement income and have $500,000 or more to invest.</span>
+    </div>
+
+    <div class="hero-grid">
+      <img class="photo" src="https://images.wiseradvisor.com/images/sellerimages/111953.jpg" alt="Michael Collopy">
+      <div>
+        <span class="vetted">✓ VETTED BY WISERADVISOR</span>
+        <h1>Michael Collopy <small>CFP®, CIMA®</small></h1>
+        <div class="firm">Founding partner, Veracity Capital · Atlanta, GA</div>
+      </div>
+      <div class="hero-text-rest">
+        <p class="lede">Mike helps people nearing retirement, and professionals paid in stock options or RSUs, make confident decisions about their investments and taxes.</p>
+        <p class="human">He lives in Canton, GA with his wife and their two sons, coaches youth sports and leads a Cub Scouts Tiger Den.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#book">Book a free intro meeting</a>
+          <a class="btn btn-ghost" href="tel:+16786853265">Call 678-685-3265</a>
+        </div>
+        <p class="reassure"><b>Free initial consultation.</b> Meet at his office, at your home or by video. No obligation to hire.</p>
+      </div>
+    </div>
+
+    <dl class="facts">
+      <div class="fact"><dt>Works with</dt><dd>Retirees &amp; executives<span>Retirement transition, equity compensation, individuals and families</span></dd></div>
+      <div class="fact"><dt>Experience</dt><dd>17 years<span>8 with Veracity Capital</span></dd></div>
+      <div class="fact"><dt>Manages</dt><dd>$270M<span>for his own clients</span></dd></div>
+      <div class="fact"><dt>Minimum</dt><dd>$500,000<span>to open a managed account</span></dd></div>
+      <div class="fact"><dt>How he's paid</dt><dd>Fee-only<span>By you. Never by commissions.</span></dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="wrap cols">
+  <main>
+
+    <section>
+      <h2>In Mike's words</h2>
+      <blockquote class="quote ph" data-note="1–2 sentences from the advisor" style="margin:0">
+        “A short, first-person answer to one question: why do you do this work, and what do clients say after the first year with you?”
+        <cite>Michael Collopy</cite>
+      </blockquote>
+      <a class="video" href="https://www.youtube.com/@MichaelCollopyYT" target="_blank" rel="noopener">
+        <span class="play"></span>
+        <span><h3>Hear how Mike explains things</h3><span style="font-size:15px">Watch his videos on YouTube before you decide to meet.</span></span>
+      </a>
+    </section>
+
+    <section>
+      <h2>Is Mike the right fit for you?</h2>
+      <p style="margin-bottom:16px">Most of his clients fall into two groups.</p>
+      <div class="fit">
+        <div class="fit-card">
+          <h3>You're nearing or in retirement</h3>
+          <p>You want a clear plan for turning your savings into dependable income.</p>
+        </div>
+        <div class="fit-card">
+          <h3>Part of your pay is equity</h3>
+          <p>You have stock options or RSUs and want to make the most of them without an unpleasant tax surprise.</p>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Executives</span><span class="tag">Retirement transition</span><span class="tag">Individuals and families</span><span class="tag">Atlanta, GA and surrounding cities</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why you can trust him</h2>
+      <ul class="trust">
+        <li><span class="tick">✓</span><div><h3>Fiduciary</h3><p>He is required to put your interests first.</p></div></li>
+        <li><span class="tick">✓</span><div><h3>Fee-only</h3><p>He never earns commissions on what he recommends.</p></div></li>
+        <li><span class="tick">✓</span><div><h3>Clean record</h3><p>No compliance or criminal disclosures in the last 5 years, as reported by the advisor.</p></div></li>
+        <li><span class="tick">✓</span><div><h3>Your money stays in your name</h3><p>Accounts are held at Fidelity Investments, the firm's custodian.</p></div></li>
+        <li><span class="tick">✓</span><div><h3>CFP® and CIMA®</h3><p>Certified in financial planning and in investment management. He chairs his firm's Investment Committee.</p></div></li>
+        <li><span class="tick">✓</span><div><h3>Vetted by WiserAdvisor</h3><p>Screened before joining the match network.</p></div></li>
+      </ul>
+      <p class="verify">Check it yourself: <a href="https://brokercheck.finra.org/individual/summary/5782175" target="_blank" rel="noopener">Mike's record on FINRA BrokerCheck</a> · <a href="https://adviserinfo.sec.gov/firm/summary/304272" target="_blank" rel="noopener">Veracity Capital on SEC.gov</a></p>
+    </section>
+
+    <section>
+      <h2>What it costs</h2>
+      <dl class="cost">
+        <div><dt>How he's paid</dt><dd>Fee-only<span>Paid directly by clients, with no commissions.</span></dd></div>
+        <div><dt>How fees are set</dt><dd>% of assets or flat fee<span>Agreed with you before you start.</span></dd></div>
+        <div class="ph" data-note="typical fee from the advisor"><dt>For example</dt><dd>About $X a year<span>on a $750,000 portfolio.</span></dd></div>
+      </dl>
+      <p style="margin-top:14px;font-size:15px">Minimum to open a managed account: <b style="color:var(--ink)">$500,000</b>.</p>
+    </section>
+
+    <section id="book">
+      <h2>What happens when you reach out</h2>
+      <ol class="steps">
+        <li><h3>Book a free intro meeting</h3><p>Pick a time that suits you. The first consultation costs nothing.</p></li>
+        <li><h3>Talk through your situation</h3><p>At his office, at your home or by video. <span class="ph" data-note="length" style="display:inline-block">About 30 minutes.</span></p></li>
+        <li><h3>Decide in your own time</h3><p>There is no obligation to hire. <span class="only-match">If it isn't a fit, you still have two other matches to compare.</span><span class="only-site">If it isn't a fit, we can match you with other vetted advisors for free.</span></p></li>
+      </ol>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#">Book a free intro meeting</a>
+        <a class="btn btn-ghost" href="tel:+16786853265">Call 678-685-3265</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>What he can help with</h2>
+      <dl class="svc">
+        <dt>Planning</dt><dd><span class="chip">Financial planning</span><span class="chip">Retirement planning</span><span class="chip">Estate planning &amp; trusts</span><span class="chip">Education funding</span></dd>
+        <dt>Investing</dt><dd><span class="chip">Wealth management</span><span class="chip">Portfolio management</span><span class="chip">Investment advice</span></dd>
+        <dt>Taxes</dt><dd><span class="chip">Tax advice and services</span></dd>
+        <dt>Invests in</dt><dd><span class="chip">Stocks</span><span class="chip">Bonds</span><span class="chip">ETFs</span><span class="chip">Mutual funds</span><span class="chip">Alternatives</span><span class="chip">Options &amp; futures</span></dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>The team you'd work with</h2>
+      <p style="margin-bottom:16px">Veracity Capital is a boutique, fee-only wealth management firm founded in 2018 and headquartered in Atlanta. The firm manages $750M.</p>
+      <div class="team">
+        <div class="member"><img src="https://images.wiseradvisor.com/images/teamimages/110920.jpg" alt=""><b>Kevin Boutwell, CFP®, CIMA®</b><span>Founding Partner, Wealth Advisor</span><p>Former US Navy pilot. Investments, tax and retirement planning.</p></div>
+        <div class="member"><img src="https://images.wiseradvisor.com/images/teamimages/111330.jpg" alt=""><b>Hannah Liscom</b><span>Client Relations Manager</span><p>Looks after service and support once you're a client.</p></div>
+        <div class="member"><img src="https://images.wiseradvisor.com/images/teamimages/115905.jpg" alt=""><b>Chandler Warren</b><span>Client Relationship Manager</span><p>Supports the advisors and day-to-day account service.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Full credentials</h2>
+      <details>
+        <summary>Education</summary>
+        <dl class="kv">
+          <dt>2022</dt><dd>Certified Investment Management Analyst (CIMA®) program, Yale</dd>
+          <dt>2009–2011</dt><dd>MBA, The College of Saint Rose, Albany, NY</dd>
+          <dt>2004–2008</dt><dd>BS in Finance, Coastal Carolina University, Conway, SC</dd>
+        </dl>
+      </details>
+      <details>
+        <summary>Licenses and registration</summary>
+        <dl class="kv">
+          <dt>Advisor CRD#</dt><dd><a href="https://brokercheck.finra.org/individual/summary/5782175" target="_blank" rel="noopener">5782175</a></dd>
+          <dt>Firm CRD#</dt><dd><a href="https://adviserinfo.sec.gov/firm/summary/304272" target="_blank" rel="noopener">304272</a></dd>
+          <dt>Licenses</dt><dd>Series 66</dd>
+          <dt>Investment Advisor Representative</dt><dd>Yes</dd>
+          <dt>Acknowledged fiduciary</dt><dd>Yes</dd>
+          <dt>Custodian</dt><dd>Fidelity Investments</dd>
+        </dl>
+      </details>
+      <details>
+        <summary>Office and hours</summary>
+        <dl class="kv">
+          <dt>Address</dt><dd>2859 Paces Ferry Rd, STE #635, Atlanta, GA 30339</dd>
+          <dt>Hours</dt><dd>Monday to Friday, 8:00 AM – 6:00 PM</dd>
+          <dt>Meets clients</dt><dd>At the office, at your home, by video conference</dd>
+        </dl>
+      </details>
+    </section>
+  </main>
+
+  <aside>
+    <div class="sticky">
+      <div class="card book">
+        <div class="mini">
+          <img src="https://images.wiseradvisor.com/images/sellerimages/111953.jpg" alt="">
+          <div><b>Meet Mike</b><span>Free initial consultation</span></div>
+        </div>
+        <a class="btn btn-primary btn-block" href="#">Book a free intro meeting</a>
+        <span class="or">or call <a href="tel:+16786853265">678-685-3265</a></span>
+        <ul>
+          <li>No cost for the first meeting</li>
+          <li>Office, your home or video</li>
+          <li>No obligation to hire</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <dl class="contact">
+          <div><dt>Office</dt><dd>2859 Paces Ferry Rd, STE #635<br>Atlanta, GA 30339</dd></div>
+          <div><dt>Hours</dt><dd>Mon–Fri, 8 AM – 6 PM</dd></div>
+          <div><dt>Find Mike on</dt><dd><a href="https://www.linkedin.com/in/mike-collopy-vc/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@MichaelCollopyYT" target="_blank" rel="noopener">YouTube</a></dd></div>
+        </dl>
+      </div>
+
+      <div class="card quiet only-site">
+        <b>Not sure Mike is the right fit?</b><br>
+        Tell us your goals and compare up to 3 vetted advisors matched to you. It's free. <a href="#">Get matched</a>
+      </div>
+      <div class="card quiet only-match ph" data-note="the visitor's actual matches">
+        <b>Your other matches</b>
+        <ul class="others">
+          <li><a href="#"><span><b>Mark Stancato, CFP®</b><span>VIP Wealth Advisors · Decatur</span></span><span>›</span></a></li>
+          <li><a href="#"><span><b>Jim Funk, CFP®</b><span>Farther Finance · Mableton</span></span><span>›</span></a></li>
+        </ul>
+        <a href="#compare" style="display:block;margin-top:12px">Compare all three side by side</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="legal">
+  <div class="wrap">
+    <h3>Disclosures</h3>
+    <p>WiserAdvisor provides referrals to financial professionals. WiserAdvisor is not a current client of advisor or advisory services. Financial professionals pay cash compensation for these referrals, which creates the incentive for WiserAdvisor to make these referrals, resulting in a conflict of interest. <a href="https://www.wiseradvisor.com/disclosure/1890038/wiseradvisor-veracity-capital,-llc-detailed-disclosure.html">Read the detailed disclosure</a></p>
+    <h3>Disclaimer</h3>
+    <p>Advisory services offered through Veracity Capital, LLC, a registered investment advisor. Veracity Capital does not provide tax or legal advice. You should contact your tax advisor and/or attorney before making any decisions with tax or legal implications.</p>
+  </div>
+</div>
+
+<div class="compare only-match" id="compare">
+  <div class="wrap">
+    <h2>Your three matches, side by side</h2>
+    <div class="cmp-wrap ph" data-note="the visitor's actual matches">
+      <table class="cmp">
+        <thead><tr><th></th><th class="me">Michael Collopy<span>Veracity Capital · Atlanta</span></th><th>Mark Stancato<span>VIP Wealth Advisors · Decatur</span></th><th>Jim Funk<span>Farther Finance · Mableton</span></th></tr></thead>
+        <tbody>
+          <tr><th>Experience</th><td class="me">17 years</td><td>25 years</td><td>25 years</td></tr>
+          <tr><th>Manages</th><td class="me">$270M</td><td>Not shared</td><td>Not shared</td></tr>
+          <tr><th>Minimum</th><td class="me">$500,000</td><td>$400,000</td><td>$250,000+</td></tr>
+          <tr><th>How they're paid</th><td class="me">Fee-only</td><td>Fee-only</td><td>Fee-only</td></tr>
+          <tr><th></th><td class="me"><b>You're viewing Mike</b></td><td><a href="#">View Mark's profile</a></td><td><a href="#">View Jim's profile</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="nearby only-site">
+  <div class="wrap">
+    <div class="nearby-head"><h2 style="margin:0">Other vetted advisors nearby</h2><a href="#">View all advisors in Georgia</a></div>
+    <div class="near">
+      <a href="#"><img src="https://images.wiseradvisor.com/images/sellerimages/113091.jpg" alt=""><span><b>Jaylon Ellison, CFP®, AIF®</b><span>Atlanta, Georgia</span></span><em>View profile ›</em></a>
+      <a href="#"><img src="https://images.wiseradvisor.com/images/sellerimages/115332.jpg" alt=""><span><b>Jim Funk, CFP®</b><span>Mableton, Georgia</span></span><em>View profile ›</em></a>
+      <a href="#"><img src="https://images.wiseradvisor.com/images/sellerimages/115472.jpg" alt=""><span><b>Justin Stanfill</b><span>Canton, Georgia</span></span><em>View profile ›</em></a>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>WiserAdvisor · Profile redesign concept</span><span>Home · FAQs · Advisor Program · Privacy Policy · Terms &amp; Conditions · Disclosure</span></div></footer>
+
+<div class="bar">
+  <a class="btn btn-primary" href="#book">Book a free intro meeting</a>
+  <a class="btn btn-ghost" href="tel:+16786853265" aria-label="Call Mike">Call</a>
+</div>
+
+<button class="notes-toggle" onclick="document.body.classList.toggle('clean');this.textContent=document.body.classList.contains('clean')?'Show design notes':'Hide design notes'">Hide design notes</button>
+
+<script>
+function setCtx(c){document.body.classList.remove('ctx-site','ctx-match');document.body.classList.add('ctx-'+c);history.replaceState(null,'','#'+c)}
+document.querySelectorAll('.ctx-switch button').forEach(function(b){b.onclick=function(){setCtx(b.dataset.ctx)}});
+if(location.hash==='#match')setCtx('match');
+document.querySelectorAll('img').forEach(function(img){
+  function swap(){
+    var el;
+    if(img.closest('.top')){el=document.createElement('span');el.className='wordmark';el.textContent='WiserAdvisor';}
+    else{
+      var name=img.alt||(img.parentElement.querySelector('b')||{}).textContent||'Michael Collopy';
+      if(name==='Meet Mike')name='Michael Collopy';
+      el=document.createElement('span');el.className=img.className+' ini';
+      
+      el.textContent=name.split(',')[0].split(' ').map(function(w){return w[0]}).slice(0,2).join('');
+    }
+    img.replaceWith(el);
+  }
+  if(img.complete&&!img.naturalWidth)swap(); else img.addEventListener('error',swap);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compare your 3 matches · Profile redesign</title>
+<link rel="stylesheet" href="https://use.typekit.net/vgk4zcp.css">
+<style>
+  /* Brand values read off wiseradvisor.com, same set as index.html. */
+  :root{
+    --yellow:#FAD700; --blue-btn:#2B51D4; --blue:#1B41CA; --blue-crumb:#255AEB; --navy:#172254;
+    --pale:#EFF5FF; --pale-line:#DBE8FE; --ink:#1D2939; --ink-2:#111827; --text-2:#475467;
+    --muted:#667085; --surface:#F9FAFB; --line:#D0D5DD; --green:#12B76A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:aktiv-grotesk,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;color:var(--ink-2);background:#fff;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,ul{margin:0;padding:0} li{list-style:none}
+  a{color:var(--blue)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .t-title2{font-size:39px;line-height:48px;font-weight:500;color:var(--ink-2)}
+  .t-h2{font-size:24px;line-height:36px;font-weight:600;color:var(--ink)}
+  .t-label{font-size:18px;line-height:27px;font-weight:600;color:var(--ink)}
+  .t-value{font-size:16px;line-height:24px;color:var(--text-2)}
+  .title-bar{border-left:4px solid var(--yellow);padding-left:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 20px;border-radius:6px;border:0;font:inherit;font-size:16px;line-height:24px;font-weight:400;text-decoration:none;cursor:pointer}
+  .btn-yellow{background:var(--yellow);color:var(--ink)}
+  .panel-pale{background:var(--pale);border-radius:8px;padding:20px}
+  .panel-grey{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+
+  .nav{height:76px;border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:100%}
+  .nav img{height:26px;display:block}
+  .nav .right{font-size:14px;line-height:20px;font-weight:600;color:var(--blue);text-decoration:none;padding-bottom:4px;border-bottom:3px solid var(--yellow)}
+
+  .top{padding:32px 0 20px}
+  .notice{display:flex;gap:10px;align-items:flex-start;margin-top:20px}
+  .notice svg{width:19px;height:19px;flex:0 0 19px;margin-top:4px}
+  .tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 0 12px}
+  .tools label{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:16px;color:var(--ink)}
+  .tools input{width:20px;height:20px;accent-color:var(--blue)}
+
+  /* comparison grid: one label column, three advisor columns */
+  .r{display:grid;grid-template-columns:230px repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  .r>*{padding:14px 20px}
+  .r>.c{color:var(--text-2);border-left:1px solid var(--line)}
+  .r.head{position:sticky;top:0;background:#fff;z-index:5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .r.head>.c{padding:20px}
+  .who{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start}
+  .who img,.who .ini{width:72px;height:90px;border-radius:8px;object-fit:cover;background:var(--pale);display:block}
+  .who .n{font-size:20px;line-height:26px;font-weight:600;color:var(--ink)}
+  .who .cr{font-size:14px;line-height:21px;font-weight:600;color:var(--muted)}
+  .who .f{font-size:14px;line-height:21px;color:var(--text-2)}
+  .head .btn{width:100%;margin-top:14px;gap:0}
+  .head .v{display:block;text-align:center;margin-top:10px;font-size:12px;line-height:18px;font-weight:500;text-decoration:none}
+  .r.names{display:none}
+  .r.group{border-bottom:1px solid var(--line);background:var(--pale)}
+  .r.group>div{grid-column:1/-1;padding:12px 20px}
+  .yes{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+  .yes svg{width:20px;height:20px}
+  .no{color:var(--muted)}
+  body.diff .r.same{display:none}
+  .empty{display:none;padding:14px 20px;color:var(--text-2)}
+  .foot-note{margin:28px 0 48px;display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+
+  footer{background:var(--navy);color:#fff;padding:28px 0;font-size:12px}
+  .ini{display:grid !important;place-items:center;background:var(--pale);color:var(--blue);font-weight:600;font-size:22px}
+  .wordmark{font-size:26px;font-weight:700;color:var(--blue-btn);letter-spacing:-.02em}
+
+  @media (max-width:760px){
+    .wrap{padding:0 16px}
+    .t-title2{font-size:28px;line-height:36px}
+    /* label sits above its three values */
+    .r{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .r>.l{grid-column:1/-1;padding:12px 0 0;font-size:16px;line-height:24px}
+    .r>.c{padding:6px 10px 14px 0;border-left:0;font-size:14px;line-height:21px}
+    .r.head>.l{display:none}
+    .r.head{position:static}
+    /* on a phone only the three names stay pinned while scrolling */
+    .r.names{display:grid;position:sticky;top:0;z-index:5;background:#fff}
+    .r.names>.c{font-size:14px;line-height:21px;font-weight:600;color:var(--ink);padding:10px 10px 10px 0}
+    .r.head>.c{padding:12px 8px 12px 0}
+    .who{grid-template-columns:1fr;gap:6px}
+    .who img,.who .ini{width:48px;height:60px}
+    .who .n{font-size:16px;line-height:22px}
+    .who .cr,.who .f{font-size:12px;line-height:18px}
+    .head .btn{padding:8px 6px;font-size:14px;min-height:40px}
+    .head .btn span{display:none}
+    .r.group>div{padding:10px 12px;margin:0 -16px;padding-left:16px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-info" viewBox="0 0 19 19"><g fill="none" stroke="#1B41CA" stroke-width="1.4"><path d="M9.034 17.367A8.333 8.333 0 1 0 9.034.7a8.333 8.333 0 0 0 0 16.667Z"/><path stroke-linecap="round" d="M9.033 4.867h.013"/><path stroke-linecap="round" stroke-linejoin="round" d="M7.367 8.2h1.667v4.167m-1.667 0h3.334"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#255AEB"/><path fill="#fff" fill-rule="evenodd" d="m15.671 6.774-6.563 6.334-1.742-1.86c-.32-.303-.825-.321-1.191-.065a.84.84 0 0 0-.239 1.11L8 15.648c.201.311.55.504.944.504.376 0 .733-.193.935-.504.33-.431 6.627-7.939 6.627-7.939.825-.843-.174-1.586-.834-.944z" clip-rule="evenodd"/></symbol>
+</svg>
+
+<header class="nav"><div class="wrap">
+  <a href="index.html#match"><img src="assets/wiseradvisor-logo.png" alt="WiserAdvisor"></a>
+  <a class="right" href="compare.html">Your 3 matches</a>
+</div></header>
+
+<div class="wrap">
+  <div class="top">
+    <div class="title-bar"><h1 class="t-title2">Compare your 3 matches</h1></div>
+    <div class="panel-pale notice">
+      <svg><use href="#i-info"/></svg>
+      <div><span class="t-label">Matched to your request</span><p class="t-value">You told us you're planning retirement income and have $500,000 or more to invest.</p></div>
+    </div>
+  </div>
+
+  <div class="tools">
+    <span class="t-value">All three are vetted by WiserAdvisor.</span>
+    <label><input type="checkbox" id="diff"> Show differences only</label>
+  </div>
+
+  <div>
+    <div class="r head">
+      <div class="l"></div>
+      <div class="c">
+        <div class="who"><img src="https://images.wiseradvisor.com/images/sellerimages/111953.jpg" alt="Michael Collopy"><div><div class="n">Michael Collopy</div><div class="cr">CFP®, CIMA®</div><div class="f">Veracity Capital · Atlanta</div></div></div>
+        <a class="btn btn-yellow" href="index.html#match">Book<span>&nbsp;a free intro meeting</span></a>
+        <a class="v" href="index.html#match">View Full Profile</a>
+      </div>
+      <div class="c">
+        <div class="who"><img src="https://images.wiseradvisor.com/images/sellerimages/115014.jpg" alt="Mark Stancato"><div><div class="n">Mark Stancato</div><div class="cr">CFP®, EA, ECA, CRPS®</div><div class="f">VIP Wealth Advisors · Decatur</div></div></div>
+        <a class="btn btn-yellow" href="mark.html#match">Book<span>&nbsp;a free intro meeting</span></a>
+        <a class="v" href="mark.html#match">View Full Profile</a>
+      </div>
+      <div class="c">
+        <div class="who"><img src="https://images.wiseradvisor.com/images/sellerimages/115332.jpg" alt="Jim Funk"><div><div class="n">Jim Funk</div><div class="cr">CFP®</div><div class="f">Farther Finance · Mableton</div></div></div>
+        <a class="btn btn-yellow" href="jim.html#match">Book<span>&nbsp;a free intro meeting</span></a>
+        <a class="v" href="jim.html#match">View Full Profile</a>
+      </div>
+    </div>
+
+    <div class="r names" aria-hidden="true"><div class="c">Michael Collopy</div><div class="c">Mark Stancato</div><div class="c">Jim Funk</div></div>
+
+    <div class="r group"><div class="t-label">Are they a fit for you?</div></div>
+    <div class="r"><div class="l t-label">Typical clients</div><div class="c">People nearing or in retirement, and high earners with stock options or RSUs</div><div class="c">Tech professionals, business owners, executives and creatives</div><div class="c">Affluent individuals, families, business owners and retirees</div></div>
+    <div class="r"><div class="l t-label">Minimum Assets</div><div class="c">$500,000</div><div class="c">$400,000</div><div class="c">$250,000+</div></div>
+
+    <div class="r group"><div class="t-label">What it costs</div></div>
+    <div class="r"><div class="l t-label">Fee Structure</div><div class="c">Fee-Only</div><div class="c">Fee-Only</div><div class="c">Fee-Only</div></div>
+    <div class="r"><div class="l t-label">How fees are set</div><div class="c">Based on Assets, Flat Fee</div><div class="c">Flat Fee, starting at $649 a month</div><div class="c">Flat Fee</div></div>
+
+    <div class="r group"><div class="t-label">Experience</div></div>
+    <div class="r"><div class="l t-label">Experience</div><div class="c">17 Years</div><div class="c">25 Years</div><div class="c">25 Years</div></div>
+    <div class="r"><div class="l t-label">AUM</div><div class="c">$270M</div><div class="c">Not Specified</div><div class="c">Not Specified</div></div>
+    <div class="r"><div class="l t-label">Licenses</div><div class="c">Series 66</div><div class="c">Not Specified</div><div class="c">Series 7, 63, 65</div></div>
+
+    <div class="r group"><div class="t-label">What they can help with</div></div>
+    <div class="r"><div class="l t-label">Retirement Planning</div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div></div>
+    <div class="r"><div class="l t-label">Estate Planning &amp; Trusts</div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div></div>
+    <div class="r"><div class="l t-label">Tax Advice and Services</div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div><div class="c"><span class="no">Not listed</span></div></div>
+    <div class="r"><div class="l t-label">401K Rollovers</div><div class="c"><span class="no">Not listed</span></div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div><div class="c"><span class="no">Not listed</span></div></div>
+    <div class="r"><div class="l t-label">Risk Management</div><div class="c"><span class="no">Not listed</span></div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div></div>
+    <div class="r"><div class="l t-label">Financial Planning for Businesses</div><div class="c"><span class="no">Not listed</span></div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div><div class="c"><span class="yes"><svg><use href="#i-check"/></svg>Yes</span></div></div>
+
+    <div class="r group"><div class="t-label">Check their record</div></div>
+    <div class="r"><div class="l t-label">FINRA BrokerCheck</div><div class="c"><a href="https://brokercheck.finra.org/individual/summary/5782175" target="_blank" rel="noopener">CRD# 5782175</a></div><div class="c"><a href="https://brokercheck.finra.org/individual/summary/2709160" target="_blank" rel="noopener">CRD# 2709160</a></div><div class="c"><a href="https://brokercheck.finra.org/individual/summary/4140260" target="_blank" rel="noopener">CRD# 4140260</a></div></div>
+  </div>
+
+  <div class="foot-note panel-grey">
+    <div><div class="t-label">Still deciding?</div><p class="t-value">There is no obligation to hire. Open a profile to read more about each advisor.</p></div>
+  </div>
+</div>
+
+<footer><div class="wrap">© Copyright 2026 WiserAdvisor.com. All Rights Reserved. · Profile redesign concept</div></footer>
+
+<script>
+// A row is "the same" when all three advisors have identical values.
+document.querySelectorAll('.r:not(.head):not(.group):not(.names)').forEach(function(r){
+  var v=[].map.call(r.querySelectorAll('.c'),function(c){return c.textContent.trim()});
+  if(v.length===3&&v[0]===v[1]&&v[1]===v[2])r.classList.add('same');
+});
+// Hide a group heading when every row under it is hidden.
+function syncGroups(){
+  var on=document.body.classList.contains('diff');
+  document.querySelectorAll('.r.group').forEach(function(g){
+    var n=g.nextElementSibling,any=false;
+    while(n&&!n.classList.contains('group')){if(!n.classList.contains('same'))any=true;n=n.nextElementSibling}
+    g.style.display=(on&&!any)?'none':'';
+  });
+}
+document.getElementById('diff').addEventListener('change',function(e){document.body.classList.toggle('diff',e.target.checked);syncGroups()});
+document.querySelectorAll('img').forEach(function(img){
+  function swap(){
+    var el=document.createElement('span');
+    if(img.closest('.nav')){el.className='wordmark';el.textContent='WiserAdvisor';}
+    else{el.className='ini';el.textContent=(img.alt||'').split(' ').map(function(w){return w[0]}).slice(0,2).join('');}
+    img.replaceWith(el);
+  }
+  if(!img.getAttribute('src')||(img.complete&&!img.naturalWidth))swap(); else img.addEventListener('error',swap);
+});
+</script>
+</body>
+</html>

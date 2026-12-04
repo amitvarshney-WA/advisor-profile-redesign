@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Collopy, CFP®, CIMA® · Profile redesign</title>
+<!-- Brand typeface: aktiv-grotesk, the same Adobe Fonts kit wiseradvisor.com loads. -->
+<link rel="stylesheet" href="https://use.typekit.net/vgk4zcp.css">
+<style>
+  /*
+    Every value below was read off the live profile page on wiseradvisor.com
+    (computed styles, Dec 4 2026). Nothing here is invented:
+    no shadows, no gradients, no pills, no uppercase labels.
+  */
+  :root{
+    --yellow:#FAD700;          /* conversion button, accents, active nav underline */
+    --blue-btn:#2B51D4;        /* solid blue button */
+    --blue:#1B41CA;            /* links, icons */
+    --blue-crumb:#255AEB;      /* breadcrumb and research links */
+    --blue-band:#1E39AF;       /* footer ZIP band */
+    --navy:#172254;            /* footer */
+    --pale:#EFF5FF;            /* pale blue panel */
+    --pale-line:#DBE8FE;
+    --ink:#1D2939;             /* headings, labels */
+    --ink-2:#111827;           /* body */
+    --text-2:#475467;          /* values, secondary text */
+    --muted:#667085;           /* credentials, firm name */
+    --surface:#F9FAFB;         /* grey panel */
+    --line:#D0D5DD;            /* borders, dividers */
+    --green:#12B76A;           /* vetted */
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:aktiv-grotesk,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;color:var(--ink-2);background:#fff;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0}
+  li{list-style:none}
+  a{color:var(--blue)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* ---- type scale (live site) ---- */
+  .t-h1{font-size:48px;line-height:54px;font-weight:500;letter-spacing:-.5px;color:var(--ink)}
+  .t-title2{font-size:39px;line-height:48px;font-weight:500;color:var(--ink-2)}
+  .t-h2{font-size:24px;line-height:36px;font-weight:600;color:var(--ink)}
+  .t-sub{font-size:20px;line-height:30px;font-weight:600;color:var(--muted)}
+  .t-label{font-size:18px;line-height:27px;font-weight:600;color:var(--ink)}
+  .t-value{font-size:16px;line-height:24px;font-weight:400;color:var(--text-2)}
+  .t-small{font-size:14px;line-height:21px;font-weight:600;color:var(--text-2)}
+
+  /* ---- buttons: 44px, 6px radius, regular weight ---- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 20px;border-radius:6px;border:0;font:inherit;font-size:16px;line-height:24px;font-weight:400;text-decoration:none;cursor:pointer}
+  .btn svg{width:24px;height:24px;flex:0 0 24px}
+  .btn-yellow{background:var(--yellow);color:var(--ink)}
+  .btn-blue{background:var(--blue-btn);color:#fff}
+  .btn-block{display:flex;width:100%}
+
+  /* ---- panels ---- */
+  .panel-pale{background:var(--pale);border-radius:8px;padding:20px}
+  .panel-grey{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+  .panel-frame{border:4px solid var(--yellow);border-radius:16px;padding:24px}
+  .panel-h{font-size:24px;line-height:36px;font-weight:600;color:var(--ink-2);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .title-bar{border-left:4px solid var(--yellow);padding-left:10px}
+
+  /* ---- header ---- */
+  .util{background:var(--pale);border-bottom:1px solid var(--pale-line);height:49px}
+  .util .wrap{display:flex;justify-content:flex-end;align-items:center;height:100%}
+  .util a{font-size:14px;line-height:20px;font-weight:600;color:var(--blue);text-decoration:none;padding:0 22px;border-left:1px solid var(--blue)}
+  .util a:first-child{border-left:0}
+  .util a:last-child{padding-right:0}
+  .nav{height:76px;border-bottom:1px solid var(--line);background:#fff}
+  .nav .wrap{display:flex;align-items:center;height:100%;gap:24px}
+  .nav img{height:26px;width:auto;display:block}
+  .nav ul{display:flex;gap:26px;margin-left:auto}
+  .nav li a{font-size:14px;line-height:20px;font-weight:600;color:#101828;text-decoration:none;padding-bottom:4px}
+  .nav li.on a{color:var(--blue);border-bottom:3px solid var(--yellow)}
+  .nav .right{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none}
+
+  .crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;line-height:21px;font-weight:500;padding:16px 0 24px;color:var(--ink)}
+  .crumbs a{color:var(--blue-crumb);text-decoration:none}
+  .crumbs i{font-style:normal;color:var(--muted)}
+  .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;line-height:21px;font-weight:500;padding:16px 0 20px}
+  .pager a{color:var(--blue-crumb);text-decoration:none}
+  .pager span{color:var(--text-2)}
+
+  /* ---- page grid ---- */
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:24px;padding-bottom:48px}
+  .side{display:grid;gap:16px;align-content:start}
+  .sticky{display:grid;gap:16px}
+  @media (min-height:800px){.sticky{position:sticky;top:16px}}
+
+  /* ---- hero ---- */
+  .notice{display:flex;gap:10px;align-items:flex-start;margin-bottom:20px}
+  .notice svg{width:19px;height:19px;flex:0 0 19px;margin-top:3px}
+  .vetted{display:flex;align-items:center;gap:6px;font-size:16px;line-height:24px;font-weight:600;color:var(--green);margin-bottom:12px}
+  .vetted svg{width:24px;height:24px}
+  .vetted .info{width:19px;height:19px}
+  .creds{margin-top:2px}
+  .intro{display:grid;grid-template-columns:153px 1fr;gap:24px;margin-top:24px;align-items:start}
+  .intro .photo{grid-row:1/3}
+  .intro .rest{grid-column:2}
+  .photo{width:153px;height:191px;border-radius:8px;object-fit:cover;display:block;background:var(--pale)}
+  .lede{font-size:24px;line-height:36px;font-weight:500;color:var(--ink);margin-top:8px}
+  .human{margin-top:10px;color:var(--ink-2)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:stretch}
+  .cta-row .btn-yellow{min-width:250px}
+  .tel-box{display:inline-flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:14px;line-height:21px;font-weight:600;color:var(--text-2);text-decoration:none}
+  .reassure{margin-top:12px;color:var(--text-2)}
+
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:28px;padding:20px 0}
+  .fact{padding:0 20px;border-left:1px solid var(--pale-line)}
+  .fact:first-child{border-left:0}
+  .fact dt{font-size:16px;line-height:24px;color:var(--text-2)}
+  .fact dd{font-size:24px;line-height:32px;font-weight:600;color:var(--ink-2);margin-top:2px}
+  .fact dd span{display:block;font-size:14px;line-height:21px;font-weight:400;color:var(--text-2);margin-top:4px}
+
+  /* ---- sections ---- */
+  section{padding:32px 0;border-top:1px solid var(--line)}
+  section.first{border-top:0;padding-top:36px}
+  section h2{margin-bottom:12px}
+  section p+p{margin-top:12px}
+
+  .quote{font-size:20px;line-height:30px;color:var(--ink);margin:4px 0 0}
+  .quote cite{display:block;font-style:normal;margin-top:8px;font-size:16px;line-height:24px;color:var(--text-2)}
+  .linkrow{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;text-decoration:none}
+  .linkrow svg{width:24px;height:24px;color:var(--blue);flex:0 0 24px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .two p{margin-top:4px}
+
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+  .checks li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+  .ck{width:24px;height:24px;margin-top:2px}
+  .verify{margin-top:20px}
+  .verify a{font-size:18px;line-height:27px;color:var(--blue-crumb);text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-right:20px}
+
+  /* label / value rows, the live site's own pattern */
+  .kv{display:grid;grid-template-columns:260px 1fr;gap:12px 24px}
+  .kv dd{padding-top:2px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+  .steps li{counter-increment:s}
+  .steps li:before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:var(--blue-btn);color:#fff;font-size:18px;font-weight:600;margin-bottom:10px}
+  .steps p{margin-top:4px}
+
+  .member{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start;margin-top:20px}
+  .member img,.member .ini{width:120px;height:150px;border-radius:8px;object-fit:cover;background:var(--pale);display:block}
+  .member .name{font-size:20px;line-height:30px;font-weight:600;color:var(--ink)}
+  .member .role{font-size:16px;line-height:24px;font-weight:600;color:var(--muted)}
+  .member p{margin-top:6px;color:var(--ink-2)}
+
+  details{border-top:1px solid var(--line)}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+  summary::-webkit-details-marker{display:none}
+  summary svg{width:24px;height:24px;color:var(--blue);transform:rotate(90deg);transition:transform .15s}
+  details[open] summary svg{transform:rotate(-90deg)}
+  details .kv{padding:0 0 20px}
+
+  /* ---- sidebar ---- */
+  .frame-h{font-size:28px;line-height:42px;font-weight:600;color:var(--ink)}
+  .frame-sub{font-size:20px;line-height:30px;font-weight:500;color:var(--ink);margin:4px 0 12px}
+  .ticks{margin:0 0 16px;display:grid;gap:8px}
+  .ticks li{display:flex;gap:8px;align-items:center;font-size:14px;line-height:21px;font-weight:500;color:var(--ink-2)}
+  .ticks svg{width:18px;height:18px;flex:0 0 18px}
+  .orcall{text-align:center;margin-top:12px;color:var(--text-2)}
+  .rows{display:grid;gap:12px}
+  .others li{border-top:1px solid var(--line);padding:12px 0}
+  .others li:first-child{border-top:0;padding-top:0}
+  .others a{display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none}
+  .others svg{width:24px;height:24px;color:var(--blue)}
+
+  /* ---- lower sections ---- */
+  .compare{padding:40px 0;border-top:1px solid var(--line)}
+  .cmp-wrap{overflow-x:auto;margin-top:20px}
+  .cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .cmp th,.cmp td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+  .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+  .cmp thead th{font-size:18px;line-height:27px;font-weight:600;color:var(--ink)}
+  .cmp thead th span{display:block;font-size:16px;line-height:24px;font-weight:400;color:var(--text-2)}
+  .cmp tbody th{font-size:18px;line-height:27px;font-weight:600;color:var(--ink);width:200px}
+  .cmp td{color:var(--text-2)}
+  .cmp .me{background:var(--pale)}
+  .cmp a{font-size:14px;font-weight:500;text-decoration:none}
+
+  .legal{padding:32px 0;border-top:1px solid var(--line)}
+  .legal h3{font-size:20px;line-height:30px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+  .legal p{color:var(--text-2)}
+  .legal p+h3{margin-top:24px}
+
+  .nearby{padding:32px 0 48px}
+  .near{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .near a{display:grid;grid-template-columns:90px 1fr;gap:12px;border:1px solid var(--line);border-radius:8px;padding:12px;text-decoration:none;color:inherit}
+  .near img,.near .ini{width:90px;height:113px;border-radius:8px;object-fit:cover;background:var(--pale);display:block}
+  .near .n{font-size:20px;line-height:30px;color:var(--ink)}
+  .near .c{font-size:14px;line-height:21px;color:var(--ink-2)}
+  .near .l{font-size:18px;line-height:27px;color:var(--text-2)}
+  .near .v{font-size:12px;line-height:18px;font-weight:500;color:var(--blue)}
+
+  .band{background:var(--blue-band);padding:48px 18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .band input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #B8BDC6;border-radius:6px;width:190px;height:44px}
+  footer{background:var(--navy);color:#fff;padding:56px 0 28px;text-align:center}
+  footer ul{display:flex;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+  footer li{padding:0 24px;border-left:1px solid rgba(255,255,255,.5);line-height:18px}
+  footer li:first-child{border-left:0}
+  footer a{color:#fff;text-decoration:none}
+  footer p{font-size:14px;line-height:24px;max-width:1160px;margin:0 auto}
+  footer .copy{border-top:1px solid rgba(255,255,255,.4);margin-top:28px;padding-top:24px;text-align:left;font-size:12px}
+
+  /* ---- fallbacks when an image cannot load ---- */
+  .ini{display:grid !important;place-items:center;background:var(--pale);color:var(--blue);font-weight:600;font-size:28px}
+  .wordmark{font-size:26px;font-weight:700;color:var(--blue-btn);letter-spacing:-.02em}
+
+  /* ---- prototype controls (not part of the design) ---- */
+  body.ctx-site .only-match, body.ctx-match .only-site{display:none !important}
+  .ctx-switch{background:#101828;color:#fff;font-size:13px;line-height:20px;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .ctx-switch button{font:inherit;font-size:13px;border:1px solid #667085;background:transparent;color:#fff;border-radius:6px;padding:4px 12px;cursor:pointer}
+  body.ctx-site .ctx-switch [data-ctx=site], body.ctx-match .ctx-switch [data-ctx=match]{background:#fff;color:#101828;border-color:#fff}
+  .bar{display:none}
+
+  @media (max-width:1000px){
+    .cols{grid-template-columns:1fr}
+    .sticky{position:static !important}
+    .facts{grid-template-columns:1fr 1fr;gap:20px 0}
+    .fact:nth-child(odd){border-left:0}
+    .nav ul,.util{display:none}
+    .near{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .t-h1{font-size:32px;line-height:40px}
+    .t-title2{font-size:28px;line-height:36px}
+    .intro{grid-template-columns:96px 1fr;gap:16px}
+    .photo{width:96px;height:120px}
+    .intro .rest{grid-column:1/-1}
+    .intro .photo{grid-row:auto}
+    .lede{font-size:20px;line-height:30px;margin-top:0}
+    .cta-row .btn,.cta-row .tel-box{width:100%;justify-content:center}
+    .two,.checks,.steps{grid-template-columns:1fr}
+    .kv{grid-template-columns:1fr;gap:2px}
+    .kv dd{padding-bottom:12px}
+    .member{grid-template-columns:90px 1fr}
+    .member img,.member .ini{width:90px;height:113px}
+    .side .book{display:none}
+    .bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;z-index:40}
+    .bar .btn-yellow{flex:1}
+    body{padding-bottom:66px}
+    footer li{padding:6px 12px}
+  }
+</style>
+</head>
+<body class="ctx-site">
+
+<!-- shared icons, copied from the live site -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8.293 5.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L13.586 12 8.293 6.707a1 1 0 0 1 0-1.414" clip-rule="evenodd"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><path fill="#12B76A" d="M21.174 9.64c-.353-.37-.719-.75-.857-1.085-.127-.307-.134-.815-.142-1.307-.014-.915-.03-1.952-.75-2.673-.72-.72-1.758-.736-2.673-.75-.492-.008-1-.015-1.307-.143-.333-.137-.715-.503-1.084-.856C13.714 2.204 12.979 1.5 12 1.5s-1.713.704-2.36 1.326c-.37.353-.75.719-1.085.857-.305.127-.815.135-1.307.142-.915.014-1.952.03-2.673.75-.72.72-.731 1.758-.75 2.673-.008.492-.015 1-.143 1.307-.137.333-.503.715-.856 1.084C2.204 10.286 1.5 11.021 1.5 12s.704 1.713 1.326 2.36c.353.37.719.75.857 1.085.127.307.135.815.142 1.307.014.915.03 1.952.75 2.673.72.72 1.758.736 2.673.75.492.008 1 .015 1.307.142.333.138.715.504 1.084.857.647.622 1.382 1.326 2.361 1.326s1.713-.704 2.36-1.326c.37-.353.75-.719 1.085-.857.307-.127.815-.134 1.307-.142.915-.014 1.952-.03 2.673-.75.72-.72.736-1.758.75-2.673.008-.492.015-1 .142-1.307.138-.333.504-.715.857-1.084.622-.647 1.326-1.382 1.326-2.361s-.704-1.713-1.326-2.36m-4.893.64-5.25 5.25a.747.747 0 0 1-1.062 0l-2.25-2.25a.751.751 0 0 1 1.062-1.06l1.719 1.72 4.72-4.72a.751.751 0 0 1 1.06 1.06"/></symbol>
+  <symbol id="i-info" viewBox="0 0 19 19"><g fill="none" stroke="#1B41CA" stroke-width="1.4"><path d="M9.034 17.367A8.333 8.333 0 1 0 9.034.7a8.333 8.333 0 0 0 0 16.667Z"/><path stroke-linecap="round" d="M9.033 4.867h.013"/><path stroke-linecap="round" stroke-linejoin="round" d="M7.367 8.2h1.667v4.167m-1.667 0h3.334"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#255AEB"/><path fill="#fff" fill-rule="evenodd" d="m15.671 6.774-6.563 6.334-1.742-1.86c-.32-.303-.825-.321-1.191-.065a.84.84 0 0 0-.239 1.11L8 15.648c.201.311.55.504.944.504.376 0 .733-.193.935-.504.33-.431 6.627-7.939 6.627-7.939.825-.843-.174-1.586-.834-.944z" clip-rule="evenodd"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 18 19"><path fill="none" stroke="#1B41CA" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.25 8.75H3.75a1.5 1.5 0 0 0-1.5 1.5v5.25a1.5 1.5 0 0 0 1.5 1.5h10.5a1.5 1.5 0 0 0 1.5-1.5v-5.25a1.5 1.5 0 0 0-1.5-1.5M5.25 8.75v-3a3.75 3.75 0 0 1 7.5 0v3"/></symbol>
+</svg>
+
+<div class="ctx-switch">
+  <span>Prototype view:</span>
+  <button data-ctx="site">Website visitor</button>
+  <button data-ctx="match">Matched buyer</button>
+</div>
+
+<header>
+  <div class="util only-site"><div class="wrap">
+    <a href="#">Individual Sign In</a><a href="#">Advisor Sign In</a><a href="#">Are you a financial advisor? Sign Up</a>
+  </div></div>
+  <div class="nav"><div class="wrap">
+    <a href="https://www.wiseradvisor.com/"><img src="assets/wiseradvisor-logo.png" alt="WiserAdvisor"></a>
+    <ul class="only-site">
+      <li class="on"><a href="#">Financial Advisor</a></li><li><a href="#">Retirement</a></li><li><a href="#">Investing</a></li><li><a href="#">Blog</a></li><li><a href="#">Advisor Program</a></li><li><a href="#">About</a></li><li><a href="#">News</a></li><li><a href="#">Contact</a></li>
+    </ul>
+    <a class="right only-match" href="compare.html">Your 3 matches</a>
+  </div></div>
+</header>
+
+<div class="wrap">
+  <nav class="crumbs only-site" aria-label="Breadcrumb">
+    <a href="#">Home</a><i>›</i><a href="#">Financial Advisor</a><i>›</i><a href="#">Georgia</a><i>›</i><a href="#">Atlanta</a><i>›</i><span>Michael Collopy</span>
+  </nav>
+  <div class="pager only-match">
+    <a href="compare.html">‹ All your matches</a>
+    <span>Match 1 of 3</span>
+    <a href="mark.html#match">Next: Mark Stancato ›</a>
+  </div>
+
+  <div class="cols">
+    <main>
+      <div class="panel-pale notice only-match">
+        <svg><use href="#i-info"/></svg>
+        <div><span class="t-label">Why Mike was matched to you</span><p class="t-value">You told us you're planning retirement income and have $500,000 or more to invest.</p></div>
+      </div>
+
+      <div class="vetted"><svg><use href="#i-seal"/></svg>VETTED<svg class="info"><use href="#i-info"/></svg></div>
+      <h1 class="t-h1">Michael Collopy</h1>
+      <div class="t-sub creds">CFP®, CIMA®</div>
+
+      <div class="intro">
+        <img class="photo" src="https://images.wiseradvisor.com/images/sellerimages/111953.jpg" alt="Michael Collopy">
+        <div>
+          <div class="t-sub">Veracity Capital, LLC</div>
+          <div class="t-value">Founding partner · Atlanta, GA</div>
+        </div>
+        <div class="rest">
+          <p class="lede">Mike helps people nearing retirement, and professionals paid in stock options or RSUs, make confident decisions about their investments and taxes.</p>
+          <p class="human">He lives in Canton, GA with his wife and their two sons, coaches youth sports and leads a Cub Scouts Tiger Den.</p>
+          <div class="cta-row">
+            <a class="btn btn-yellow" href="#book">Book a free intro meeting</a>
+            <a class="tel-box" href="tel:+16786853265">Tel: 678-685-3265</a>
+          </div>
+          <p class="reassure">Free initial consultation. Meet at his office, at your home or by video.</p>
+        </div>
+      </div>
+
+      <dl class="facts panel-pale">
+        <div class="fact"><dt>Experience</dt><dd>17 years<span>8 with Veracity Capital</span></dd></div>
+        <div class="fact"><dt>Manages</dt><dd>$270M<span>for his own clients</span></dd></div>
+        <div class="fact"><dt>Minimum</dt><dd>$500,000<span>for a managed account</span></dd></div>
+        <div class="fact"><dt>Fee structure</dt><dd>Fee-Only<span>Paid by you. No commissions.</span></dd></div>
+      </dl>
+
+      <section class="first">
+        <h2 class="t-title2">In Mike's words</h2>
+        <div class="title-bar" style="margin-top:16px">
+          <blockquote class="quote">“A short, first-person answer to one question: why do you do this work, and what do clients say after the first year with you?”<cite>Michael Collopy</cite></blockquote>
+        </div>
+        <a class="panel-grey linkrow" href="https://www.youtube.com/@MichaelCollopyYT" target="_blank" rel="noopener">
+          <span><span class="t-label" style="display:block">Hear how Mike explains things</span><span class="t-value">Watch his videos on YouTube before you decide to meet.</span></span>
+          <svg><use href="#i-chev"/></svg>
+        </a>
+      </section>
+
+      <section>
+        <h2 class="t-h2">Is Mike the right fit for you?</h2>
+        <p style="margin-bottom:16px">Most of his clients fall into two groups.</p>
+        <div class="two">
+          <div class="panel-pale"><div class="t-label">You're nearing or in retirement</div><p class="t-value">You want a clear plan for turning your savings into dependable income.</p></div>
+          <div class="panel-pale"><div class="t-label">Part of your pay is equity</div><p class="t-value">You have stock options or RSUs and want to make the most of them without an unpleasant tax surprise.</p></div>
+        </div>
+        <dl class="kv" style="margin-top:20px">
+          <dt class="t-label">Works with:</dt><dd class="t-value">Executives, Retirement Transition, Individuals and Families</dd>
+          <dt class="t-label">Communities served:</dt><dd class="t-value">Atlanta, GA and surrounding cities</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2 class="t-h2">Why you can trust him</h2>
+        <ul class="checks">
+          <li><svg class="ck"><use href="#i-check"/></svg><div><div class="t-label">Fiduciary</div><p class="t-value">He is required to put your interests first.</p></div></li>
+          <li><svg class="ck"><use href="#i-check"/></svg><div><div class="t-label">Fee-only</div><p class="t-value">He never earns commissions on what he recommends.</p></div></li>
+          <li><svg class="ck"><use href="#i-check"/></svg><div><div class="t-label">Clean record</div><p class="t-value">No compliance or criminal disclosures in the last 5 years, as reported by the advisor.</p></div></li>
+          <li><svg class="ck"><use href="#i-check"/></svg><div><div class="t-label">Your money stays in your name</div><p class="t-value">Accounts are held at Fidelity Investments, the firm's custodian.</p></div></li>
+          <li><svg class="ck"><use href="#i-check"/></svg><div><div class="t-label">CFP® and CIMA®</div><p class="t-value">Certified in financial planning and investment management. He chairs his firm's Investment Committee.</p></div></li>
+          <li><svg class="ck"><use href="#i-check"/></svg><div><div class="t-label">Vetted by WiserAdvisor</div><p class="t-value">Screened before joining the match network.</p></div></li>
+        </ul>
+        <p class="verify">
+          <a href="https://brokercheck.finra.org/individual/summary/5782175" target="_blank" rel="noopener"><svg class="ck" style="margin:0"><use href="#i-check"/></svg>His record on FINRA BrokerCheck</a>
+          <a href="https://adviserinfo.sec.gov/firm/summary/304272" target="_blank" rel="noopener"><svg class="ck" style="margin:0"><use href="#i-check"/></svg>Veracity Capital on SEC.gov</a>
+        </p>
+      </section>
+
+      <section>
+        <h2 class="t-h2">What it costs</h2>
+        <dl class="kv">
+          <dt class="t-label">How he's paid:</dt><dd class="t-value">Fee-only. Paid directly by clients, with no commissions.</dd>
+          <dt class="t-label">How fees are set:</dt><dd class="t-value">Based on assets, or a flat fee, agreed before you start.</dd>
+          <dt class="t-label">Minimum portfolio:</dt><dd class="t-value">$500,000 for a new managed account</dd>
+          <dt class="t-label">For example:</dt><dd class="t-value">About $X a year on a $750,000 portfolio</dd>
+        </dl>
+      </section>
+
+      <section id="book">
+        <h2 class="t-h2">What happens when you reach out</h2>
+        <ol class="steps">
+          <li><div class="t-label">Book a free intro meeting</div><p class="t-value">Pick a time that suits you. The first consultation costs nothing.</p></li>
+          <li><div class="t-label">Talk through your situation</div><p class="t-value">At his office, at your home or by video. <span style="display:inline-block">About 30 minutes.</span></p></li>
+          <li><div class="t-label">Decide in your own time</div><p class="t-value">There is no obligation to hire. <span class="only-match">If it isn't a fit, you still have two other matches to compare.</span><span class="only-site">If it isn't a fit, we can match you with other vetted advisors for free.</span></p></li>
+        </ol>
+        <div class="cta-row">
+          <a class="btn btn-yellow" href="#">Book a free intro meeting</a>
+          <a class="tel-box" href="tel:+16786853265">Tel: 678-685-3265</a>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-h2">What he can help with</h2>
+        <dl class="kv">
+          <dt class="t-label">Planning:</dt><dd class="t-value">Financial Planning, Retirement Planning, Estate Planning &amp; Trusts, Education Funding and Planning</dd>
+          <dt class="t-label">Investing:</dt><dd class="t-value">Wealth Management, Portfolio Management, Investment Advice &amp; Management</dd>
+          <dt class="t-label">Taxes:</dt><dd class="t-value">Tax Advice and Services</dd>
+          <dt class="t-label">Investment types:</dt><dd class="t-value">Stocks, Bonds, Exchange Traded Funds (ETFs), Mutual Funds, Alternative Investments, Options &amp; Futures</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2 class="t-h2">The team you'd work with</h2>
+        <p>Veracity Capital is a boutique, fee-only wealth management firm founded in 2018 and headquartered in Atlanta. The firm manages $750M.</p>
+        <div class="member"><img src="https://images.wiseradvisor.com/images/teamimages/110920.jpg" alt="Kevin Boutwell"><div><div class="name">Kevin Boutwell</div><div class="role">CFP®, CIMA® · Founding Partner, Wealth Advisor</div><p>Former US Navy pilot. Investments, tax planning and retirement planning.</p></div></div>
+        <div class="member"><img src="https://images.wiseradvisor.com/images/teamimages/111330.jpg" alt="Hannah Liscom"><div><div class="name">Hannah Liscom</div><div class="role">Client Relations Manager</div><p>Looks after service and support once you're a client.</p></div></div>
+        <div class="member"><img src="https://images.wiseradvisor.com/images/teamimages/115905.jpg" alt="Chandler Warren"><div><div class="name">Chandler Warren</div><div class="role">Client Relationship Manager</div><p>Supports the advisors and day-to-day account service.</p></div></div>
+      </section>
+
+      <section>
+        <h2 class="t-h2">Full credentials</h2>
+        <details>
+          <summary><span class="t-label">Education</span><svg><use href="#i-chev"/></svg></summary>
+          <dl class="kv">
+            <dt class="t-label">2022</dt><dd class="t-value">Certified Investment Management Analyst (CIMA®) program, Yale</dd>
+            <dt class="t-label">2009–2011</dt><dd class="t-value">MBA, The College of Saint Rose, Albany, NY</dd>
+            <dt class="t-label">2004–2008</dt><dd class="t-value">BS in Finance, Coastal Carolina University, Conway, SC</dd>
+          </dl>
+        </details>
+        <details>
+          <summary><span class="t-label">Licenses and registration</span><svg><use href="#i-chev"/></svg></summary>
+          <dl class="kv">
+            <dt class="t-label">CRD#</dt><dd class="t-value"><a href="https://brokercheck.finra.org/individual/summary/5782175" target="_blank" rel="noopener">5782175</a></dd>
+            <dt class="t-label">Firm CRD#</dt><dd class="t-value"><a href="https://adviserinfo.sec.gov/firm/summary/304272" target="_blank" rel="noopener">304272</a></dd>
+            <dt class="t-label">Series:</dt><dd class="t-value">66</dd>
+            <dt class="t-label">Investment Advisor Representative</dt><dd class="t-value">Yes</dd>
+            <dt class="t-label">Acknowledged fiduciary</dt><dd class="t-value">Yes</dd>
+            <dt class="t-label">Name of Custodial Firm:</dt><dd class="t-value">Fidelity Investments</dd>
+          </dl>
+        </details>
+        <details>
+          <summary><span class="t-label">Office and hours</span><svg><use href="#i-chev"/></svg></summary>
+          <dl class="kv">
+            <dt class="t-label">Address</dt><dd class="t-value">2859 Paces Ferry Rd, STE #635, Atlanta, GA 30339</dd>
+            <dt class="t-label">Office Hours</dt><dd class="t-value">Monday to Friday, 8:00 AM - 6:00 PM</dd>
+            <dt class="t-label">Can meet clients:</dt><dd class="t-value">Our Office, Your Home, Video Conference</dd>
+          </dl>
+        </details>
+      </section>
+    </main>
+
+    <aside class="side">
+      <div class="sticky">
+        <div class="panel-frame book">
+          <div class="frame-h">Meet Mike</div>
+          <div class="frame-sub">Free initial consultation</div>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>No obligation to hire</li>
+            <li><svg><use href="#i-check"/></svg>At his office, at your home or by video</li>
+          </ul>
+          <a class="btn btn-yellow btn-block" href="#">Book a free intro meeting</a>
+          <p class="orcall">or call <a href="tel:+16786853265">678-685-3265</a></p>
+        </div>
+
+        <div class="panel-pale">
+          <div class="panel-h">17 Years of Experience</div>
+          <div class="rows">
+            <div><div class="t-label">Office</div><div class="t-value">2859 Paces Ferry Rd, STE #635<br>Atlanta, GA 30339</div></div>
+            <div><div class="t-label">Office Hours</div><div class="t-value">Monday to Friday, 8:00 AM - 6:00 PM</div></div>
+            <div><div class="t-label">Social Network</div><div class="t-value"><a href="https://www.linkedin.com/in/mike-collopy-vc/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@MichaelCollopyYT" target="_blank" rel="noopener">YouTube</a></div></div>
+          </div>
+        </div>
+
+        <div class="panel-grey only-site">
+          <div class="t-label">Not sure Mike is the right fit?</div>
+          <p class="t-value" style="margin:4px 0 14px">Tell us your goals and compare up to 3 vetted advisors matched to you. It's free.</p>
+          <a class="btn btn-blue btn-block" href="#">Find an Advisor <svg><use href="#i-chev"/></svg></a>
+        </div>
+
+        <div class="panel-grey only-match">
+          <div class="panel-h">Your other matches</div>
+          <ul class="others">
+            <li><a href="mark.html#match"><span><span class="t-label" style="display:block">Mark Stancato, CFP®</span><span class="t-value">VIP Wealth Advisors · Decatur</span></span><svg><use href="#i-chev"/></svg></a></li>
+            <li><a href="jim.html#match"><span><span class="t-label" style="display:block">Jim Funk, CFP®</span><span class="t-value">Farther Finance · Mableton</span></span><svg><use href="#i-chev"/></svg></a></li>
+          </ul>
+          <a class="btn btn-blue btn-block" href="compare.html" style="margin-top:8px">Compare all three <svg><use href="#i-chev"/></svg></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="compare only-match" id="compare">
+  <div class="wrap">
+    <div class="title-bar"><h2 class="t-title2">Your three matches, side by side</h2></div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th></th><th class="me">Michael Collopy<span>Veracity Capital · Atlanta</span></th><th>Mark Stancato<span>VIP Wealth Advisors · Decatur</span></th><th>Jim Funk<span>Farther Finance · Mableton</span></th></tr></thead>
+        <tbody>
+          <tr><th>Experience</th><td class="me">17 Years</td><td>25 Years</td><td>25 Years</td></tr>
+          <tr><th>AUM</th><td class="me">$270M</td><td>Not Specified</td><td>Not Specified</td></tr>
+          <tr><th>Minimum Assets</th><td class="me">$500,000</td><td>$400,000</td><td>$250,000+</td></tr>
+          <tr><th>Fee Structure</th><td class="me">Fee-Only</td><td>Fee-Only</td><td>Fee-Only</td></tr>
+          <tr><th></th><td class="me">You're viewing Mike</td><td><a href="mark.html#match">View Full Profile</a></td><td><a href="jim.html#match">View Full Profile</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="legal">
+    <h3>Disclosures</h3>
+    <p>WiserAdvisor provides referrals to financial professionals. WiserAdvisor is not a current client of advisor or advisory services. Financial professionals pay cash compensation for these referrals, which creates the incentive for WiserAdvisor to make these referrals, resulting in a conflict of interest. <a href="https://www.wiseradvisor.com/disclosure/1890038/wiseradvisor-veracity-capital,-llc-detailed-disclosure.html">Additional Detailed Disclosures</a></p>
+    <h3>Disclaimer</h3>
+    <p>Advisory services offered through Veracity Capital, LLC, a registered investment advisor. Veracity Capital does not provide tax or legal advice. You should contact your tax advisor and/or attorney before making any decisions with tax or legal implications.</p>
+  </div>
+
+  <div class="nearby only-site">
+    <div class="title-bar"><h2 class="t-title2">Nearby Financial Advisors</h2></div>
+    <div class="near">
+      <a href="#"><img src="https://images.wiseradvisor.com/images/sellerimages/113091.jpg" alt="Jaylon Ellison"><span><div class="n">Jaylon Ellison</div><div class="c">CFP®, AIF®</div><div class="l">Atlanta, Georgia</div><div class="v">View Full Profile</div></span></a>
+      <a href="jim.html"><img src="https://images.wiseradvisor.com/images/sellerimages/115332.jpg" alt="Jim Funk"><span><div class="n">Jim Funk</div><div class="c">CFP®</div><div class="l">Mableton, Georgia</div><div class="v">View Full Profile</div></span></a>
+      <a href="#"><img src="https://images.wiseradvisor.com/images/sellerimages/115472.jpg" alt="Justin Stanfill"><span><div class="n">Justin Stanfill</div><div class="c">Founding Partner</div><div class="l">Canton, Georgia</div><div class="v">View Full Profile</div></span></a>
+    </div>
+  </div>
+</div>
+
+<div class="band only-site">
+  <input type="text" placeholder="Enter your ZIP Code" aria-label="ZIP code">
+  <a class="btn btn-yellow" href="#">Find an Advisor</a>
+</div>
+<footer>
+  <div class="wrap">
+    <ul><li><a href="#">Home</a></li><li><a href="#">FAQs</a></li><li><a href="#">Advisor Program</a></li><li><a href="#">Affiliate Program</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Disclosure</a></li></ul>
+    <p>WiserAdvisor is a wholly-owned brand of the Respond.com Inc. ("Respond") family. Respond is registered with the U.S. Securities and Exchange Commission as an investment adviser, and operates through various subsidiaries and brands that provide financial education.</p>
+    <div class="copy">© Copyright 2026 WiserAdvisor.com. All Rights Reserved. · Profile redesign concept</div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-yellow" href="#book">Book a free intro meeting</a>
+  <a class="btn btn-blue" href="tel:+16786853265" aria-label="Call Mike">Call</a>
+</div>
+
+<script>
+function setCtx(c){document.body.classList.remove('ctx-site','ctx-match');document.body.classList.add('ctx-'+c);try{history.replaceState(null,'','#'+c)}catch(e){}}
+document.querySelectorAll('.ctx-switch button').forEach(function(b){b.onclick=function(){setCtx(b.dataset.ctx)}});
+if(location.hash==='#match')setCtx('match');
+document.querySelectorAll('img').forEach(function(img){
+  function swap(){
+    var el=document.createElement('span');
+    if(img.closest('.nav')){el.className='wordmark';el.textContent='WiserAdvisor';}
+    else{el.className=(img.className?img.className+' ':'')+'ini';el.textContent=(img.alt||'').split(' ').map(function(w){return w[0]}).slice(0,2).join('');}
+    img.replaceWith(el);
+  }
+  if(img.complete&&!img.naturalWidth)swap(); else img.addEventListener('error',swap);
+});
+</script>
+</body>
+</html>
